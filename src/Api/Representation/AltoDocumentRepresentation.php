@@ -3,8 +3,6 @@
 namespace Alto\Api\Representation;
 
 use Omeka\Api\Representation\AbstractEntityRepresentation;
-use Alto\Api\Adapter\AltoDocumentAdapter;
-use Alto\Entity\AltoDocument;
 use Alto\Reader\AltoReader;
 
 class AltoDocumentRepresentation extends AbstractEntityRepresentation

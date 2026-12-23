@@ -2,9 +2,6 @@
 
 namespace Alto\Job;
 
-use Alto\Reader\AltoReader;
-use Doctrine\ORM\NonUniqueResultException;
-use Doctrine\ORM\NoResultException;
 use Omeka\Job\AbstractJob;
 
 class BatchImport extends AbstractJob
@@ -59,11 +56,11 @@ class BatchImport extends AbstractJob
 
             if (empty($mediaIds)) {
                 $logger->err(sprintf('No media found for file %s', $file['name']));
-                ++ $altoDocumentsNoMediaFound;
+                ++$altoDocumentsNoMediaFound;
                 continue;
             } elseif (count($mediaIds) > 1) {
                 $logger->err(sprintf('More than one media found for file %s', $file['name']));
-                ++ $altoDocumentsSeveralMediaFound;
+                ++$altoDocumentsSeveralMediaFound;
                 continue;
             }
 
@@ -83,10 +80,10 @@ class BatchImport extends AbstractJob
                     $xml = file_get_contents($file['path']);
                     $api->create('alto_documents', ['o:media_id' => $mediaId, 'o:xml' => $xml]);
                     $logger->info(sprintf('Attached %s to media %d', $file['name'], $mediaId));
-                    ++ $altoDocumentsAdded;
+                    ++$altoDocumentsAdded;
                 } catch (\Exception $e) {
                     $logger->err(sprintf('Failed to attach %s to media %d: %s', $file['name'], $mediaId, $e));
-                    ++ $altoDocumentsErrors;
+                    ++$altoDocumentsErrors;
                 }
             } elseif ($replace) {
                 $altoDocument = reset($altoDocuments);
@@ -95,14 +92,14 @@ class BatchImport extends AbstractJob
                     $xml = file_get_contents($file['path']);
                     $api->update('alto_documents', $altoDocument->id(), ['o:xml' => $xml], [], ['isPartial' => true]);
                     $logger->info(sprintf('Attached %s to media %d (replacement)', $file['name'], $mediaId));
-                    ++ $altoDocumentsReplaced;
+                    ++$altoDocumentsReplaced;
                 } catch (\Exception $e) {
                     $logger->err(sprintf('Failed to attach %s to media %d: %s', $file['name'], $mediaId, $e));
-                    ++ $altoDocumentsErrors;
+                    ++$altoDocumentsErrors;
                 }
             } else {
                 $logger->info(sprintf('Media %d already has an ALTO document attached', $mediaId));
-                ++ $altoDocumentsNotReplaced;
+                ++$altoDocumentsNotReplaced;
             }
         }
 

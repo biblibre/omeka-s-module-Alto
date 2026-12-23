@@ -6,7 +6,6 @@ use Alto\Form\MediaForm;
 use Laminas\Mvc\Controller\AbstractActionController;
 use Laminas\View\Model\ViewModel;
 use Omeka\Form\ConfirmForm;
-use Omeka\Mvc\Exception\NotFoundException;
 
 class MediaController extends AbstractActionController
 {
